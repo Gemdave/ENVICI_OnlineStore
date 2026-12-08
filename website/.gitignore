@@ -1,0 +1,9 @@
+/config.php
+/local-demo-data/*
+/uploads/products/*
+!/uploads/products/.htaccess
+/.env
+/.env.*
+!/.env.example
+/node_modules/
+*.log

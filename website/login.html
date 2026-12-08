@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8fa" />
+    <title>Sign in — ENVICI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <script src="assets/script.js" defer></script>
+    <script src="assets/login.js" defer></script>
+  </head>
+  <body class="account-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="account-header"><a class="brand" href="index.html" aria-label="ENVICI home"><img src="assets/ENVICI_Logo_Transparent.png" alt="ENVICI" /></a><a class="account-back" href="store.html">Back to storefront <span aria-hidden="true">↗</span></a></header>
+    <main class="account-main" id="main">
+      <section class="account-card" aria-labelledby="account-title">
+        <p class="eyebrow"><span class="eyebrow-line"></span> ENVICI account</p>
+        <h1 id="account-title">Welcome<br /><span>back.</span></h1>
+        <p class="account-lead">Sign in to your customer or administrator account.</p>
+        <div class="setup-notice" id="account-setup" hidden><strong>Account setup is in progress</strong><span>The account service is not ready yet. Please try again later.</span></div>
+        <form class="account-form" id="auth-form">
+          <label for="auth-email">Email address</label><input id="auth-email" name="email" type="email" autocomplete="email" required />
+          <label for="auth-password">Password</label><input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="12" required />
+          <label class="name-field" for="auth-name" hidden>Your name</label><input class="name-field" id="auth-name" name="fullName" type="text" autocomplete="name" maxlength="140" hidden />
+          <p class="form-message" id="auth-message" role="status" aria-live="polite"></p>
+          <button class="button button-primary account-submit" id="auth-submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="account-switch"><span id="switch-caption">New to ENVICI?</span><button type="button" id="auth-mode-toggle">Create an account</button></div>
+        <p class="account-admin-note">Administrator accounts use the same sign-in. Your role determines which tools are available.</p>
+      </section>
+      <aside class="account-aside" aria-hidden="true"><span class="aside-orbit"></span><span class="aside-mark">ENVICI</span><span class="aside-caption">MAKE YOUR<br />BRAND MATTER</span></aside>
+    </main>
+    <footer class="account-footer"><span>© <span id="current-year">2026</span> ENVICI</span><a href="index.html">Back to home</a></footer>
+  </body>
+</html>

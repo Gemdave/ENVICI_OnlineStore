@@ -1,0 +1,9 @@
+Options -Indexes
+
+<FilesMatch "^(config\.php|config\.example\.php|\.gitignore|server\.mjs)$">
+  Require all denied
+</FilesMatch>
+
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>

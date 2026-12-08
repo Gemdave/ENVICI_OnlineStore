@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8fa" />
+    <title>Administrator — ENVICI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <script src="assets/script.js" defer></script>
+    <script src="assets/admin.js" defer></script>
+  </head>
+  <body class="admin-page">
+    <header class="admin-header"><a class="brand" href="index.html" aria-label="ENVICI home"><img src="assets/ENVICI_Logo_Transparent.png" alt="ENVICI" /></a><div class="admin-header-right"><span id="admin-email"></span><button class="button button-outline" id="sign-out" type="button">Sign out</button></div></header>
+    <main class="admin-main">
+      <div class="admin-welcome"><div><p class="eyebrow"><span class="eyebrow-line"></span> ENVICI control room</p><h1>Administrator<br /><span>workspace.</span></h1></div><p>Manage the products customers can explore and the supplier API access used by the storefront.</p></div>
+      <p class="admin-message" id="admin-message" role="status" aria-live="polite"></p>
+      <div class="admin-tabs" role="tablist" aria-label="Administrator tools"><button class="admin-tab is-active" id="products-tab" role="tab" aria-selected="true" aria-controls="products-panel" type="button">Products</button><button class="admin-tab" id="connections-tab" role="tab" aria-selected="false" aria-controls="connections-panel" type="button">API access</button></div>
+
+      <section class="admin-panel" id="products-panel" role="tabpanel" aria-labelledby="products-tab">
+        <div class="panel-heading"><div><p class="eyebrow">Storefront content</p><h2>Products</h2></div><p>Only published products appear in the storefront. Prices are not shown to customers.</p></div>
+        <div class="admin-columns">
+          <form class="admin-form" id="product-form">
+            <input id="product-id" type="hidden" />
+            <div class="form-title-row"><h3 id="product-form-title">Add a product</h3><button class="plain-button" id="cancel-product-edit" type="button" hidden>Cancel edit</button></div>
+            <label for="product-name">Product name</label><input id="product-name" name="name" maxlength="140" required />
+            <label for="product-category">Category</label><input id="product-category" name="category" maxlength="80" required />
+            <label for="product-summary">Short description</label><textarea id="product-summary" name="summary" rows="2" maxlength="220" required></textarea>
+            <label for="product-description">Full description</label><textarea id="product-description" name="description" rows="4" maxlength="20000"></textarea>
+            <label for="product-image">Product image</label><input id="product-image" name="image" type="file" accept="image/png,image/jpeg,image/webp" />
+            <p class="field-hint">PNG, JPG or WebP. Maximum 5 MB.</p>
+            <label class="check-row"><input id="product-published" type="checkbox" /> Publish on the storefront</label>
+            <button class="button button-primary" type="submit" id="save-product">Save product <span aria-hidden="true">→</span></button>
+          </form>
+          <div class="admin-list-wrap"><div class="list-heading"><h3>All products</h3><span id="product-count">0</span></div><div class="admin-product-list" id="product-list"><p class="empty-list">Products you add will appear here.</p></div></div>
+        </div>
+      </section>
+
+      <section class="admin-panel" id="connections-panel" role="tabpanel" aria-labelledby="connections-tab" hidden>
+        <div class="panel-heading"><div><p class="eyebrow">Supplier setup</p><h2>API access</h2></div><p>Credentials are encrypted before they are stored and are never shown again after saving.</p></div>
+        <div class="admin-columns api-columns">
+          <form class="admin-form" id="connection-form">
+            <input id="connection-id" type="hidden" />
+            <div class="form-title-row"><h3 id="connection-form-title">Add API access</h3><button class="plain-button" id="cancel-connection-edit" type="button" hidden>Cancel edit</button></div>
+            <label for="connection-name">Connection name</label><input id="connection-name" maxlength="100" placeholder="Supplier name" required />
+            <label for="connection-provider">API provider</label><input id="connection-provider" maxlength="100" placeholder="Supplier or API name" required />
+            <label for="connection-url">API base URL</label><input id="connection-url" type="url" inputmode="url" placeholder="https://api.example.com" required />
+            <label for="connection-key">API key / token</label><input id="connection-key" type="password" autocomplete="new-password" placeholder="Enter the key provided by the supplier" />
+            <p class="field-hint">Required for new connections. Leave blank when editing to keep the saved key.</p>
+            <label class="check-row"><input id="connection-enabled" type="checkbox" checked /> Connection enabled</label>
+            <button class="button button-primary" type="submit" id="save-connection">Save API access <span aria-hidden="true">→</span></button>
+          </form>
+          <div class="admin-list-wrap"><div class="list-heading"><h3>Saved connections</h3><span id="connection-count">0</span></div><div class="admin-connection-list" id="connection-list"><p class="empty-list">No API access has been saved.</p></div><p class="field-hint">Saving access details does not sync products. Each supplier API needs its own integration before it can import products.</p></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

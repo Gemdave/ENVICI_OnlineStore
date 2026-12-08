@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8fa" />
+    <meta name="description" content="Explore the ENVICI storefront. The collection is being prepared." />
+    <title>Shop — ENVICI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <script src="assets/script.js" defer></script>
+    <script src="assets/storefront.js" defer></script>
+  </head>
+  <body class="store-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" id="top">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="ENVICI home">
+          <img src="assets/ENVICI_Logo_Transparent.png" alt="ENVICI" />
+        </a>
+        <div class="store-header-tools">
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">
+            <span></span><span></span>
+          </button>
+          <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
+            <a href="store.html" aria-current="page">Shop</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#approach">Our approach</a>
+            <a id="store-nav-account" href="login.html">Sign in</a>
+            <a class="nav-cta" href="index.html#connect">Let’s connect <span aria-hidden="true">↗</span></a>
+          </nav>
+          <a class="button button-primary store-signin" id="store-signin" href="login.html">Sign in <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="store-account-status section-wrap" id="store-account-status" aria-live="polite" hidden>
+        <p id="store-account-message">You’re signed in.</p>
+        <button class="button-outline" id="store-sign-out" type="button">Sign out</button>
+      </section>
+      <section class="store-hero" aria-labelledby="store-title">
+        <div class="section-wrap store-hero-inner">
+          <div class="store-hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> The ENVICI storefront</p>
+            <h1 id="store-title">Give your brand<br />room to <span>show up.</span></h1>
+            <p>A considered brand makes every interaction more memorable. The ENVICI storefront is where you’ll explore ways to bring your identity into the world.</p>
+            <a class="button button-primary" href="#collection">Explore the store <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="store-hero-art" aria-hidden="true">
+            <span class="store-art-ring"></span>
+            <span class="store-art-core">ENVICI</span>
+            <span class="store-art-spark">✳</span>
+          </div>
+          <div class="store-hero-foot"><span>Thoughtful branding, made tangible</span><span>ENVICI / Store</span></div>
+        </div>
+      </section>
+
+      <section class="store-availability section-wrap" id="collection" aria-labelledby="collection-title">
+        <div class="store-section-heading">
+          <h2 id="collection-title">Explore the collection</h2>
+          <p>Thoughtful ideas for making your brand seen.</p>
+        </div>
+        <div class="store-product-grid" id="store-product-grid" aria-live="polite"></div>
+        <div class="store-empty-state">
+          <div class="empty-state-art" aria-hidden="true"><span class="empty-state-mark">✳</span></div>
+          <div class="empty-state-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> Coming soon</p>
+            <h3>We’re getting things ready.</h3>
+            <p>The ENVICI collection will appear here soon. In the meantime, get to know how we think about building a brand that feels unmistakably yours.</p>
+            <a class="underlined-link" href="index.html#approach">Discover our approach <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="store-help">
+          <p><strong>Have a project in mind?</strong><br />Start with a conversation about what your brand needs.</p>
+          <a class="button button-primary" href="index.html#connect">Meet ENVICI <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-main section-wrap">
+        <a class="footer-brand" href="index.html" aria-label="ENVICI home"><img src="assets/ENVICI_Logo_Transparent.png" alt="ENVICI" /></a>
+        <p>Make your brand matter.</p>
+        <a class="back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+      <div class="footer-bottom section-wrap"><span>© <span id="current-year">2026</span> ENVICI. All rights reserved.</span><span>Built around what makes you, you.</span></div>
+    </footer>
+
+  </body>
+</html>
