@@ -79,6 +79,20 @@ web_modules/
 .env.production.local
 .env.local
 
+# ENVICI private configuration, local database, and uploaded product files
+/config.php
+/website/config.php
+/local-demo-data/
+/website/local-demo-data/
+/uploads/products/*
+!/uploads/products/.htaccess
+/website/uploads/products/*
+!/website/uploads/products/.htaccess
+/.env.*
+!/.env.example
+/website/.env.*
+!/website/.env.example
+
 # parcel-bundler cache (https://parceljs.org/)
 .cache
 .parcel-cache
