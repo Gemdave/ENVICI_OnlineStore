@@ -1,0 +1,72 @@
+name: Website CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Lint and secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website code only
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.env.example
+            /.github/workflows/ci.yml
+            /website/.htaccess
+            /website/.env.example
+            /website/admin.html
+            /website/api/admin-products.php
+            /website/api/auth.php
+            /website/api/bootstrap.php
+            /website/api/products.php
+            /website/api/session.php
+            /website/api/supplier-apis.php
+            /website/api/upload-product-image.php
+            /website/assets/admin.js
+            /website/assets/login.js
+            /website/assets/script.js
+            /website/assets/storefront.js
+            /website/assets/styles.css
+            /website/config.example.php
+            /website/database/schema.sql
+            /website/login.html
+            /website/scripts/ci-check.mjs
+            /website/scripts/promote-admin.php
+            /website/scripts/secrets-check.mjs
+            /website/server.mjs
+            /website/uploads/products/.htaccess
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+
+      - name: Set up Go for Gitleaks
+        uses: actions/setup-go@v7
+        with:
+          go-version: stable
+
+      - name: Install Gitleaks
+        run: |
+          go install github.com/gitleaks/gitleaks/v8@v8.30.1
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Check syntax and ignore rules
+        run: node --experimental-sqlite website/scripts/ci-check.mjs
+
+      - name: Scan source and ignored credential stores
+        run: node --experimental-sqlite website/scripts/secrets-check.mjs

@@ -134,3 +134,16 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# ENVICI deployment secrets and local demo data
+/.env
+/.env.*
+!/.env.example
+/config.php
+/website/.env
+/website/.env.*
+!/website/.env.example
+/website/config.php
+/website/local-demo-data/
+/website/uploads/products/*
+!/website/uploads/products/.htaccess
